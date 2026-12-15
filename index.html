@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canada Tech للعقارات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Canada Tech">
+<meta name="theme-color" content="#222f4d">
+<meta name="claude:search" content="تطبيق عقارات تجريبي بالعربية باسم Canada Tech لتصفّح بيوت وشقق للبيع والإيجار في مدن كندية. يمكن البحث والتصفية وحفظ المفضلة وإضافة إعلان. Arabic real estate listings app.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f3f6;--card:#fcfcfd;--ink:#222a3a;--mute:#5f6779;--line:#dde0e7;--brand:#2f3e5c;--on:#f7f3ec;--red:#a14a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121622;--card:#1b2130;--ink:#e6e8ee;--mute:#a5adbf;--line:#2f374a;--brand:#cbb08a;--on:#171b27;--red:#e19089;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121622;--card:#1b2130;--ink:#e6e8ee;--mute:#a5adbf;--line:#2f374a;--brand:#cbb08a;--on:#171b27;--red:#e19089;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;line-height:1.6}
+main{max-width:900px;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header b{font-size:1.6rem;font-weight:800;display:block;line-height:1.2}
+header small{color:var(--mute)}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+button{cursor:pointer}
+button.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.row>*{flex:1}
+#list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:14px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article svg{display:block;width:100%;height:120px}
+article div{padding:12px}
+.price{font-size:1.35rem;font-weight:800;color:var(--brand)}
+.mute{color:var(--mute)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(92vw,440px);padding:18px}
+dialog::backdrop{background:#0009}
+dialog form{display:grid;gap:8px}
+h2{margin:0 0 8px;font-size:1.2rem}
+header{flex-wrap:wrap}
+a{color:var(--brand);font-weight:800}
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(160deg,#36476b,#131a2c);color:#f7f3ec;animation:out .5s 2.4s forwards}
+#splash svg{width:120px;height:120px;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}
+#splash path{stroke:#f7f3ec;stroke-width:3;fill:none;stroke-dasharray:200;animation:draw 1.3s .4s both}
+#splash circle{fill:#ff6b7a;animation:pop .4s 1.4s both;transform-box:fill-box;transform-origin:center}
+#splash b{font-size:2.2rem;font-weight:800;animation:up .6s 1.2s both}
+#splash span{animation:up .6s 1.5s both}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes draw{from{stroke-dashoffset:200}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+header{background:linear-gradient(135deg,#36476b,#1d2740);color:#f7f3ec;border-radius:18px;padding:16px}
+header small{color:#d4b48c}
+header svg{flex:none;border:1px solid #ffffff55;border-radius:14px}
+header span{flex:1}
+header #add{background:#cbb08a;border-color:#cbb08a;color:#1d2740;font-weight:800}
+#tabs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+#tabs button{border:0}
+#tabs button.on{background:var(--brand)}
+article{box-shadow:0 6px 18px #0f29401a}
+article img{display:block;width:100%;height:160px;object-fit:cover}
+article>svg{height:160px}
+.del{color:var(--red)}
+dialog label{display:grid;gap:4px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div id="splash" onclick="this.remove()">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path style="stroke:#d4b48c;stroke-width:5;stroke-linecap:round" d="M16 21 32 9l16 12"/><path style="stroke-width:5;stroke-linecap:round" d="M44 28A16 16 0 1 0 44 48M29 33h18M38 33v15"/></svg>
+<b dir="ltr">Canada Tech</b><span>بيتك في كندا</span>
+</div>
+<main>
+<header>
+<svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-label="Canada Tech logo">
+<rect width="64" height="64" rx="15" fill="#222f4d"/>
+<path d="M16 21 32 9l16 12" fill="none" stroke="#d4b48c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 28A16 16 0 1 0 44 48M29 33h18M38 33v15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<span><b dir="ltr">Canada Tech</b><small>بيتك في كندا</small></span>
+<button id="theme" aria-label="تبديل الوضع الليلي والنهاري">🌓</button>
+<button id="login">تسجيل الدخول</button>
+<button id="add">+ أضف إعلان</button>
+</header>
+<div class="row" id="tabs"><button data-t="" class="on">الكل</button><button data-t="buy">للبيع</button><button data-t="rent">للإيجار</button><button data-t="fav">المفضلة</button></div>
+<div class="row"><input id="q" placeholder="ابحث بالحي أو المدينة" aria-label="بحث"></div>
+<div class="row">
+<select id="city" aria-label="المدينة"><option value="">كل المدن</option></select>
+<select id="kind" aria-label="النوع"><option value="">كل الأنواع</option><option>شقة</option><option>منزل</option><option>تاون هاوس</option></select>
+<select id="beds" aria-label="الغرف"><option value="0">أي عدد غرف</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select>
+<input id="max" type="number" min="0" placeholder="أقصى سعر $" aria-label="أقصى سعر">
+</div>
+<p class="mute" id="count"></p>
+<div id="list"></div>
+<p class="mute">الإعلانات المعروضة أمثلة تجريبية وليست عقارات حقيقية.</p>
+</main>
+<dialog id="info"><h2></h2><p></p><form method="dialog"><button>إغلاق</button></form></dialog>
+<dialog id="auth"><h2>تسجيل الدخول</h2><p class="mute">دخول تجريبي: بدون كلمة سر، وبياناتك تبقى على جهازك.</p>
+<form id="af"><input name="name" required placeholder="الاسم"><input name="email" type="email" required placeholder="البريد الإلكتروني" dir="ltr"><button class="on">ادخل</button><button type="button" onclick="this.closest('dialog').close()">إلغاء</button></form></dialog>
+<dialog id="new"><h2 id="ft">إعلان جديد</h2><p class="mute">التغييرات تُحفظ على جهازك فقط.</p>
+<form id="f">
+<select name="t"><option value="buy">للبيع</option><option value="rent">للإيجار</option></select>
+<select name="kind"><option>شقة</option><option>منزل</option><option>تاون هاوس</option></select>
+<input name="city" required placeholder="المدينة">
+<input name="area" required placeholder="الحي">
+<input name="price" type="number" min="1" required placeholder="السعر بالدولار الكندي">
+<input name="beds" type="number" min="0" required placeholder="عدد الغرف">
+<input name="address" placeholder="العنوان لتحديد الموقع (مثال: 100 Queen St W)">
+<textarea name="desc" rows="3" placeholder="وصف العقار"></textarea>
+<label>صورة العقار (اختياري)<input id="photo" type="file" accept="image/*"></label>
+<p class="del" id="err" role="alert"></p>
+<button class="on" id="ok">انشر الإعلان</button><button type="button" id="cancel">إلغاء</button>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const D=[['buy','شقة','تورنتو','وسط المدينة',689000,2],['rent','شقة','تورنتو','نورث يورك',2450,1],['buy','منزل','ميسيساغا','إيرين ميلز',1150000,4],['rent','تاون هاوس','أوتاوا','كاناتا',2700,3],['buy','تاون هاوس','كالغاري','سيتون',520000,3],['rent','شقة','مونتريال','الهضبة',1850,2],['buy','منزل','فانكوفر','كيتسيلانو',2100000,4],['rent','منزل','كالغاري','برنتوود',2900,3]].map((a,i)=>({id:'d'+i,t:a[0],kind:a[1],city:a[2],area:a[3],price:a[4],beds:a[5]}));
+let saved=null;try{saved=JSON.parse(localStorage.getItem('ct-all'))}catch(e){}
+let items=Array.isArray(saved)?saved:[...load('ct-mine'),...D],fav=load('ct-fav'),tab='',editing=null,pic='',armed='';
+const all=()=>items;
+const mapUrl=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([x.address,x.area,x.city,'Canada'].filter(Boolean).join(', '));
+let user=null;try{user=JSON.parse(localStorage.getItem('ct-user'))}catch(e){}
+const showUser=()=>$('#login').textContent=user?'خروج ('+user.name+')':'تسجيل الدخول';
+const openLogin=()=>$('#auth').showModal();
+$('#login').onclick=()=>{if(!user)return openLogin();user=null;save('ct-user',null);showUser()};
+$('#af').onsubmit=e=>{e.preventDefault();user=Object.fromEntries(new FormData(e.target));save('ct-user',user);showUser();e.target.reset();$('#auth').close()};
+showUser();
+$('#theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';save('ct-theme',r.dataset.theme)};
+{const t=load('ct-theme');if(typeof t==='string')document.documentElement.dataset.theme=t}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=x=>'$'+Number(x.price).toLocaleString('en-CA')+(x.t==='rent'?' شهرياً':'');
+const art=i=>`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="300" height="120" fill="${['#b9d8e6','#f2d3b8','#cbdcc4','#d9d0ea'][i%4]}"/><path d="M80 120V65l70-40 70 40v55z" fill="#14293d"/><path d="M135 120V85h30v35M100 75h22v18h-22zM178 75h22v18h-22z" fill="#ffd873"/></svg>`;
+function cities(){const c=$('#city'),v=c.value;c.length=1;[...new Set(all().map(x=>x.city))].forEach(n=>c.add(new Option(n,n)));c.value=v}
+function draw(){
+const q=$('#q').value.trim(),m=+$('#max').value;
+const r=all().filter(x=>(tab==='fav'?fav.includes(x.id):!tab||x.t===tab)&&(!q||(x.city+' '+x.area).includes(q))&&(!$('#city').value||x.city===$('#city').value)&&(!$('#kind').value||x.kind===$('#kind').value)&&x.beds>=+$('#beds').value&&(!m||x.price<=m));
+$('#count').textContent='عدد النتائج: '+r.length;
+$('#list').innerHTML=r.map((x,i)=>`<article>${x.img?`<img src="${esc(x.img)}" alt="صورة العقار">`:art(i)}<div><span class="price">${money(x)}</span><br><b>${esc(x.kind)} ${x.t==='buy'?'للبيع':'للإيجار'}</b><br><span class="mute">${esc(x.area)}، ${esc(x.city)}، غرف: ${esc(x.beds)}</span><br><a href="${mapUrl(x)}" target="_blank" rel="noopener">📍 الموقع على خرائط جوجل</a>${x.email?` · <a href="mailto:${encodeURIComponent(x.email)}">راسل المعلن</a>`:''}<div class="row" style="padding:0;margin:10px 0 0"><button data-open="${x.id}">التفاصيل</button><button data-fav="${x.id}" class="${fav.includes(x.id)?'on':''}">${fav.includes(x.id)?'محفوظ ♥':'احفظ ♡'}</button></div><div class="row" style="padding:0;margin:0"><button data-edit="${x.id}">تعديل</button><button class="del" data-del="${x.id}">${armed===x.id?'اضغط للتأكيد':'حذف'}</button></div></div></article>`).join('')||'<p>لا توجد نتائج. غيّر البحث أو احفظ عقاراً ليظهر في المفضلة.</p>';
+}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t!==undefined){tab=d.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()}
+if(d.fav){fav=fav.includes(d.fav)?fav.filter(i=>i!==d.fav):[...fav,d.fav];save('ct-fav',fav);draw()}
+if(d.open){const x=all().find(y=>y.id===d.open);$('#info h2').textContent=x.kind+' في '+x.area;$('#info p').textContent=money(x)+'. المدينة: '+x.city+'. غرف النوم: '+x.beds+'. '+(x.desc||'');$('#info').showModal()}
+});
+['#q','#city','#kind','#beds','#max'].forEach(s=>$(s).addEventListener('input',draw));
+function openForm(x){if(!user)return openLogin();editing=x?x.id:null;pic=x&&x.img||'';$('#f').reset();$('#err').textContent='';$('#ft').textContent=x?'تعديل الإعلان':'إعلان جديد';$('#ok').textContent=x?'احفظ التعديلات':'انشر الإعلان';if(x)['t','kind','city','area','price','beds','desc','address'].forEach(k=>$('#f').elements[k].value=x[k]??'');$('#new').showModal()}
+$('#add').onclick=()=>openForm();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.edit)openForm(items.find(x=>x.id===d.edit));
+if(d.del&&!user)openLogin();else if(d.del){if(armed===d.del){items=items.filter(x=>x.id!==d.del);armed='';save('ct-all',items);cities()}else armed=d.del;draw()}});
+$('#photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);$('#ok').disabled=true;im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,640/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pic=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);$('#ok').disabled=false};im.onerror=()=>{$('#err').textContent='تعذر قراءة الصورة، جرّب صورة أخرى.';$('#ok').disabled=false};im.src=u};
+$('#cancel').onclick=()=>$('#new').close();
+$('#f').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));o.id=editing||'m'+Date.now();o.price=+o.price;o.beds=+o.beds;o.img=pic;o.email=editing?(items.find(x=>x.id===editing).email||''):user.email;const next=editing?items.map(x=>x.id===editing?o:x):[o,...items];if(!save('ct-all',next)){$('#err').textContent='تعذر الحفظ على الجهاز. جرّب بدون صورة أو احذف إعلانات قديمة.';return}items=next;$('#new').close();cities();draw()};
+cities();draw();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
